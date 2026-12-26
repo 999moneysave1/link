@@ -174,6 +174,11 @@
       <form id="linkForm" class="p-6 space-y-4">
         <input type="hidden" id="editId" />
 
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Title *</label>
+          <input id="inputTitle" type="text" required placeholder="e.g. SAP Study Guide"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+        </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">URL or File Path *</label>
@@ -221,7 +226,7 @@
     </div>
   </div>
 
-  <!-- Custom Confirmation Modal (No alert/confirm) -->
+  <!-- Custom Confirmation Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 text-center">
       <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">
@@ -243,180 +248,76 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'sarfraz_career_link_hub_v1';
+    const STORAGE_KEY = 'sarfraz_career_link_hub_v2';
     const THEME_KEY = 'sarfraz_link_hub_theme';
 
-    // Default dataset inspired by Sarfraz Alam's desktop/folder screenshot
     const DEFAULT_LINKS = [
-      // BPO
       {
-        id: 'bpo-1',
-        title: 'bpo',
-        url: 'https://example.com/bpo',
-        category: 'BPO',
+        id: 'principal-1',
+        title: 'Principal',
+        url: 'https://999moneysave1.github.io/principal/',
+        category: 'Principal',
         type: 'web',
-        description: 'BPO career portal & web shortcut. Click Edit to update your actual URL.'
+        description: 'Principal career portal & quick link.'
       },
-      {
-        id: 'bpo-2',
-        title: 'BPO-PROMPTS',
-        url: 'https://example.com/BPO-PROMPTS.pdf',
-        category: 'BPO',
-        type: 'pdf',
-        description: 'PDF collection of BPO prompts and interview scripts.'
-      },
-      // Team Leader
-      {
-        id: 'tl-1',
-        title: 'Team Leader',
-        url: 'https://example.com/sarfrazAlam_TeamLeader.docx',
-        category: 'Team Leader',
-        type: 'doc',
-        description: 'Team Leader resume & Word document.'
-      },
-      // SAP SuccessFactors
       {
         id: 'sap-1',
         title: 'SAP',
-        url: 'https://example.com/sap',
+        url: 'https://999moneysave1.github.io/sap/',
         category: 'SAP',
         type: 'web',
-        description: 'SAP SuccessFactors main link / shortcut.'
+        description: 'SAP SuccessFactors main link & resources.'
       },
       {
-        id: 'sap-2',
-        title: 'SAP-PROMPTS2',
-        url: 'https://example.com/SAP-PROMPTS2.pdf',
-        category: 'SAP',
-        type: 'pdf',
-        description: 'SAP prompts and reference PDF.'
+        id: 'tech-1',
+        title: 'Tech Study',
+        url: 'https://999moneysave1.github.io/tech-study/',
+        category: 'Tech Support / L2',
+        type: 'web',
+        description: 'Technical Support & L2 study guide portal.'
       },
       {
-        id: 'sap-3',
-        title: 'SAP STUDY GUIDE NOT OT UPLOAD',
-        url: 'https://example.com/sap-study-guide',
-        category: 'SAP',
-        type: 'folder',
-        description: 'Folder containing SAP study guides and notes.'
+        id: 'bpo-1',
+        title: 'BPO',
+        url: 'https://999moneysave1.github.io/bpo/',
+        category: 'BPO',
+        type: 'web',
+        description: 'BPO career portal & interview resources.'
       },
-      {
-        id: 'sap-4',
-        title: 'Sarfraz_Alam_SAP_Consultant_5Years',
-        url: 'https://example.com/Sarfraz_Alam_SAP_Consultant_5Years.pdf',
-        category: 'SAP',
-        type: 'pdf',
-        description: '5 Years experience SAP Consultant resume PDF.'
-      },
-      // Full Stack Developer
-      {
-        id: 'dev-1',
-        title: 'developer',
-        url: 'https://example.com/developer-folder',
-        category: 'Full Stack Developer',
-        type: 'folder',
-        description: 'Developer resources & projects folder.'
-      },
-      {
-        id: 'dev-2',
-        title: 'DEVELOPER-PROMPTS',
-        url: 'https://example.com/DEVELOPER-PROMPTS.pdf',
-        category: 'Full Stack Developer',
-        type: 'pdf',
-        description: 'Full Stack Developer prompts PDF guide.'
-      },
-      {
-        id: 'dev-3',
-        title: 'Sarfraz Alam - Senior_Full_Stack_Engineer',
-        url: 'https://example.com/Senior_Full_Stack_Engineer.pdf',
-        category: 'Full Stack Developer',
-        type: 'pdf',
-        description: 'Senior Full Stack Engineer resume PDF.'
-      },
-      // HR
       {
         id: 'hr-1',
-        title: 'hr',
-        url: 'https://example.com/hr',
+        title: 'HR',
+        url: 'https://999moneysave1.github.io/HR/',
         category: 'HR',
         type: 'web',
-        description: 'HR web link & quick shortcut.'
+        description: 'HR portal, prompts & interview answers.'
       },
       {
-        id: 'hr-2',
-        title: 'HR-INTERVIEW-ANSWERS',
-        url: 'https://example.com/HR-INTERVIEW-ANSWERS.pdf',
-        category: 'HR',
-        type: 'pdf',
-        description: 'Prepared HR interview answers PDF.'
-      },
-      {
-        id: 'hr-3',
-        title: 'HR-PROMPTS',
-        url: 'https://example.com/HR-PROMPTS.pdf',
-        category: 'HR',
-        type: 'pdf',
-        description: 'HR prompts PDF collection.'
-      },
-      // Tech Support / L2
-      {
-        id: 'l2-1',
-        title: 'tech',
-        url: 'https://example.com/tech',
-        category: 'Tech Support / L2',
-        type: 'web',
-        description: 'Technical Support web link & portal.'
-      },
-      {
-        id: 'l2-2',
-        title: 'L2-PROMPTS',
-        url: 'https://example.com/L2-PROMPTS.pdf',
-        category: 'Tech Support / L2',
-        type: 'pdf',
-        description: 'L2 Technical Support prompts PDF.'
-      },
-      {
-        id: 'l2-3',
-        title: 'L2 STUDEY GUIDE',
-        url: 'https://example.com/l2-study-guide',
-        category: 'Tech Support / L2',
-        type: 'folder',
-        description: 'L2 Study Guide folder.'
-      },
-      {
-        id: 'l2-4',
-        title: 'Technical_Support_Sarfraz_Alam',
-        url: 'https://example.com/Technical_Support_Sarfraz_Alam.pdf',
-        category: 'Tech Support / L2',
-        type: 'pdf',
-        description: 'Technical Support resume PDF.'
-      },
-      // QA & Other
-      {
-        id: 'qa-1',
-        title: 'QA',
-        url: 'https://example.com/qa',
+        id: 'qr-1',
+        title: 'QR',
+        url: 'https://999moneysave1.github.io/qr/',
         category: 'QA & Other',
         type: 'web',
-        description: 'QA portal & reference web link.'
+        description: 'QR portal & quick web tool.'
       },
       {
-        id: 'qa-2',
-        title: 'principal',
-        url: 'https://example.com/principal',
-        category: 'QA & Other',
+        id: 'dev-1',
+        title: 'Dev',
+        url: 'https://999moneysave1.github.io/dev/',
+        category: 'Full Stack Developer',
         type: 'web',
-        description: 'Principal role link & shortcut.'
+        description: 'Full Stack Developer portfolio & resources.'
       }
     ];
 
     const CATEGORY_ORDER = [
       'All',
-      'BPO',
-      'Team Leader',
+      'Principal',
       'SAP',
-      'Full Stack Developer',
-      'HR',
       'Tech Support / L2',
+      'BPO',
+      'HR',
+      'Full Stack Developer',
       'QA & Other'
     ];
 
@@ -495,11 +396,11 @@
     // Security: escape HTML
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     // Normalize URL for safe opening
